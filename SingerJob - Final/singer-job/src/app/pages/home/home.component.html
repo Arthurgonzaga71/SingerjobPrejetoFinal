@@ -1,0 +1,15 @@
+<h2>Descubra artistas</h2>
+<div class="grid">
+  <div class="card" *ngFor="let a of artists">
+    <img [src]="a.avatar" alt="{{a.name}}" />
+    <div class="meta">
+      <h3>{{ a.name }}</h3>
+      <p class="genre">{{ a.genre }}</p>
+      <p class="bio">{{ a.bio }}</p>
+      <div class="actions">
+        <button (click)="toggleLike(a)">{{ a.liked ? '♥' : '♡' }} {{ a.likes }}</button>
+        <a routerLink="/perfil">Ver perfil</a>
+      </div>
+    </div>
+  </div>
+</div>

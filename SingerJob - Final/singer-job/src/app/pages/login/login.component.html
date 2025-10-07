@@ -1,0 +1,107 @@
+<div class="login-container">
+  <!-- LADO ESQUERDO: CARROSSEL -->
+  <div class="carousel-side">
+    <div class="carousel">
+      <!-- Slides -->
+      <div class="carousel-slide active">
+        <img src="geo-chierchia-o-9-fSSiCT0-unsplash.jpg" alt="João - Cantor">
+        <div class="carousel-caption">João - Cantor | Show no Bar X</div>
+      </div>
+      <div class="carousel-slide">
+        <img src="geo-chierchia-o-9-fSSiCT0-unsplash.jpg" alt="Maria - Cantora">
+        <div class="carousel-caption">Maria - Cantora | Festival Y</div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/img/lucas.png" alt="Lucas - Banda">
+        <div class="carousel-caption">Lucas - Banda | Evento Z</div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/img/ana.png" alt="Ana - Solo">
+        <div class="carousel-caption">Ana - Solo | Palco Central</div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/img/rafael.png" alt="Rafael - Eletrônica">
+        <div class="carousel-caption">Rafael - Eletrônica | Club A</div>
+      </div>
+
+      <!-- Bolinhas do carrossel -->
+      <div class="carousel-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+        <span class="dot" onclick="goToSlide(4)"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LADO DIREITO: CARD LOGIN -->
+  <div class="login-side">
+    <div class="login-card">
+      <button class="close-card" routerLink="/home">✖</button>
+
+      <div class="top-info">
+        <a routerLink="/quem-somos" class="btn-link">Saiba mais sobre nós</a>
+      </div>
+
+      <div class="center-content">
+        <img src="assets/img/logo.png" alt="Logo" class="logo">
+        <h1>SingerJob</h1>
+        <h2 class="slogan">Conectando cantores a oportunidades</h2>
+
+        <p class="welcome">
+          Bem-vindo! Explore artistas, bandas e novas apresentações musicais.
+        </p>
+
+        <div class="buttons">
+          <button routerLink="/register" class="btn register">📝 CADASTRAR</button>
+          <button routerLink="/login" class="btn entrar">ENTRAR</button>
+        </div>
+
+        <a routerLink="/forgot-password" class="forgot">Esqueci minha senha</a>
+        <button routerLink="/home" class="btn guest">Continuar como visitante</button>
+      </div>
+
+      <div class="footer">
+        <p>Siga-nos: 
+          <a href="https://instagram.com" target="_blank">Instagram</a> | 
+          <a href="https://twitter.com" target="_blank">Twitter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script do carrossel -->
+<script>
+  let currentIndex = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.style.opacity = i === index ? '1' : '0';
+      slide.style.zIndex = i === index ? '1' : '0';
+      dots[i].classList.toggle('active', i === index);
+    });
+    currentIndex = index;
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+    resetInterval();
+  }
+
+  let intervalId = setInterval(() => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    showSlide(currentIndex);
+  }, 4500);
+
+  function resetInterval() {
+    clearInterval(intervalId);
+    intervalId = setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }, 4500);
+  }
+</script>

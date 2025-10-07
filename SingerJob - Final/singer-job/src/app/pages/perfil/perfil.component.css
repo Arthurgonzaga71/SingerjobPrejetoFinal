@@ -1,0 +1,8 @@
+.perfil-wrap{ display:flex; justify-content:center; margin-top:24px; }
+.card{ width:700px; display:flex; gap:20px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.04); align-items:center; }
+.avatar{ width:160px; height:160px; border-radius:8px; object-fit:cover; }
+.info h2{ margin:0 0 6px; }
+.sub{ color:#777; margin:0 0 10px; }
+.bio{ color:#444; margin-bottom:12px; }
+.btn-upload{ display:inline-block; cursor:pointer; padding:8px 12px; border-radius:6px; background:#111; color:#fff; }
+.btn-upload input{ display:none; }
